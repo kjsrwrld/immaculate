@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>immaculate</title>
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #121212;
+  color: white;
+  display: flex;
+  justify-content: center;  
+  align-items: center;      
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 40px 20px;
+}
+
+.player {
+  text-align: center;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+}
+
+.album-cover {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  display: block;
+  margin: 0 auto;
+}
+
+.song-info { margin-top: 15px; }
+.song-title { font-size: 1.4em; font-weight: bold; }
+.artist { color: #b3b3b3; font-size: 0.9em; }
+
+.controls { margin-top: 20px; }
+.play-btn {
+  background-color: #8e7ed6;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.play-btn:hover { transform: scale(1.1); }
+
+.letter {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 400px;      
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+  white-space: pre-wrap;
+  background-color: #BEAEE2;
+  color: #121212;
+  padding: 40px 25px;
+  border-radius: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+
+
+
+  scrollbar-width: thin;        
+  scrollbar-color: #8e7ed6 transparent;  
+}
+
+
+.letter::-webkit-scrollbar {
+  width: 6px; 
+}
+
+.letter::-webkit-scrollbar-track {
+  background: transparent; 
+}
+
+.letter::-webkit-scrollbar-thumb {
+  background-color: #8e7ed6; 
+  border-radius: 10px;      
+  border: 2px solid transparent; 
+}
+
+
+.letter span {
+  display: block;
+  opacity: 0;
+}
+
+.fade-in {
+  animation: fadeInLine 1s forwards;
+}
+
+@keyframes fadeInLine {
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="player">
+  <img src="paksa.jpg" class="album-cover" alt="Album Cover">
+
+  <div class="song-info">
+    <div class="song-title">Paksa</div>
+    <div class="artist">Chrstn</div>
+  </div>
+
+  <div class="controls">
+    <button class="play-btn" id="play">▶</button>
+  </div>
+
+  <audio id="audio" src="SpotiDown.App - Paksa - Chrstn.mp3"></audio>
+
+  <div class="letter" id="letter">
+    <span>My Immaculate,</span>
+    <span>I’m not the best at expressing my feelings, but I’ll try my best.</span>
+    <span>Some might say this is quick — that we’re moving too fast —  </span>
+    <span>But honestly? I’ve spent so many years loving the wrong people and giving them everything I had.</span> 
+    <span>I’ve begged and begged until there was nothing left in me — until love started to feel unreachable, like maybe it just wasn’t meant for me.</span>
+    <span>Then came you.</span>
+    <span>Suddenly, everything feels lighter — warm and bright.</span>
+    <span>There’s something in your laugh, in the way you smile, that pulled me in.</span>
+    <span>It lingers in my mind, drawing me in even more.</span>
+    <span>I’ve realized that what I feel for you isn’t just a passing thought —</span> 
+    <span>it’s steady, it’s real, and it’s something I want to hold onto forever.</span>
+    <span>You’ve made me realize that love is for me — that your love is for me — and that I’m meant to feel every bit of it.</span>
+    <span>I promise to love every part of you, Immaculate — even the ones you think are unlovable.</span>
+    <span>To always make you feel loved, safe, seen, and cared for.</span>
+    <span>To love you without doubt, hesitation, or fear.</span>
+    <span>To love you bravely and surely.</span>
+    <span>To always love you beyond reason.</span>
+    <span>Sorry — I think I yapped too much, but my point is...</span>
+    <span>Maria Immaculate Concepcion Asis,</span> 
+    <span>would you give me the honor of being your girlfriend?</span>
+  </div>
+</div>
+
+<script>
+const playBtn = document.getElementById('play');
+const audio = document.getElementById('audio');
+const letter = document.getElementById('letter');
+const lines = letter.querySelectorAll('span');
+
+playBtn.addEventListener('click', () => {
+  letter.style.opacity = 1; 
+
+  
+  audio.play().catch(err => console.error(err));
+
+ 
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      line.classList.add('fade-in');
+    }, i * 3200); 
+  });
+});
+</script>
+
+</body>
+</html>
